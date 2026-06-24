@@ -1,0 +1,184 @@
+{
+  "Zalo Webhook1": [
+    {
+      "startTime": 1778696706258,
+      "executionIndex": 0,
+      "source": [],
+      "hints": [],
+      "executionTime": 2,
+      "executionStatus": "success",
+      "data": {
+        "main": [
+          [
+            {
+              "json": {
+                "headers": {
+                  "accept": "application/json, text/plain, */*",
+                  "content-type": "application/json",
+                  "user-agent": "axios/1.16.1",
+                  "content-length": "639",
+                  "accept-encoding": "gzip, compress, deflate, br",
+                  "host": "127.0.0.1:5888",
+                  "connection": "keep-alive"
+                },
+                "params": {},
+                "query": {},
+                "body": {
+                  "threadId": "4592225569117025436",
+                  "threadType": 0,
+                  "content": "helo",
+                  "messageData": {
+                    "actionId": "13072247517390",
+                    "msgId": "7823037006921",
+                    "cliMsgId": "1778696706307",
+                    "msgType": "webchat",
+                    "uidFrom": "4592225569117025436",
+                    "idTo": "252877708748763300",
+                    "dName": "Duy Hưng",
+                    "ts": "1778696706337",
+                    "status": 1,
+                    "content": "helo",
+                    "notify": "1",
+                    "ttl": 0,
+                    "userId": "0",
+                    "uin": "0",
+                    "topOut": "0",
+                    "topOutTimeOut": "0",
+                    "topOutImprTimeOut": "0",
+                    "propertyExt": {
+                      "color": -1,
+                      "size": -1,
+                      "type": 1,
+                      "subType": 0,
+                      "ext": "{\"emoji\":{\"content\":0},\"shouldParseLinkOrContact\":1}"
+                    },
+                    "paramsExt": {
+                      "countUnread": 1,
+                      "containType": 0,
+                      "platformType": 0
+                    },
+                    "cmd": 501,
+                    "st": 3,
+                    "at": 0,
+                    "realMsgId": "0"
+                  }
+                },
+                "webhookUrl": "http://localhost:5888/webhook-test/zalo-webhook",
+                "executionMode": "test"
+              },
+              "pairedItem": {
+                "item": 0
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "OpenRouter AI1": [
+    {
+      "startTime": 1778696706262,
+      "executionIndex": 1,
+      "source": [
+        {
+          "previousNode": "Zalo Webhook1"
+        }
+      ],
+      "hints": [],
+      "executionTime": 16692,
+      "executionStatus": "success",
+      "data": {
+        "main": [
+          [
+            {
+              "json": {
+                "id": "gen-1778696706-1w3u3dD5yjgxN4MVlCJi",
+                "object": "chat.completion",
+                "created": 1778696706,
+                "model": "openai/gpt-oss-120b:free",
+                "provider": "OpenInference",
+                "system_fingerprint": null,
+                "choices": [
+                  {
+                    "index": 0,
+                    "logprobs": null,
+                    "finish_reason": "stop",
+                    "native_finish_reason": "stop",
+                    "message": {
+                      "role": "assistant",
+                      "content": "Chào bạn! Có việc gì mình có thể giúp không?",
+                      "refusal": null,
+                      "reasoning": "User says \"helo\". Probably greeting. Respond friendly in Vietnamese.",
+                      "reasoning_details": [
+                        {
+                          "type": "reasoning.text",
+                          "text": "User says \"helo\". Probably greeting. Respond friendly in Vietnamese.",
+                          "format": "unknown",
+                          "index": 0
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "usage": {
+                  "prompt_tokens": 102,
+                  "completion_tokens": 36,
+                  "total_tokens": 138,
+                  "cost": 0,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 64,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0,
+                    "upstream_inference_prompt_cost": 0,
+                    "upstream_inference_completions_cost": 0
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 17,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                }
+              },
+              "pairedItem": {
+                "item": 0
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "Send Back to Zalo1": [
+    {
+      "startTime": 1778696722956,
+      "executionIndex": 2,
+      "source": [
+        {
+          "previousNode": "OpenRouter AI1"
+        }
+      ],
+      "hints": [],
+      "executionTime": 175,
+      "executionStatus": "success",
+      "data": {
+        "main": [
+          [
+            {
+              "json": {
+                "status": "success"
+              },
+              "pairedItem": {
+                "item": 0
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zalo-webhook",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Zalo Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"openai/gpt-oss-120b:free\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Bạn là một trợ lý AI hữu ích. Hãy luôn trả lời bằng tiếng Việt một cách tự nhiên, ngắn gọn và thân thiện.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.body.content }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "ai-node",
+      "name": "OpenRouter AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/send-message",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"threadId\": \"{{ $node[\"Zalo Webhook\"].json.body.threadId }}\",\n  \"threadType\": {{ $node[\"Zalo Webhook\"].json.body.threadType }},\n  \"msg\": \"{{ $json.choices[0].message.content }}\",\n  \"quote\": {{ JSON.stringify($node[\"Zalo Webhook\"].json.body.messageData) }}\n}",
+        "options": {}
+      },
+      "id": "send-node",
+      "name": "Send Back to Zalo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        900,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Zalo Webhook": {
+      "main": [
+        [
+          {
+            "node": "OpenRouter AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter AI": {
+      "main": [
+        [
+          {
+            "node": "Send Back to Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

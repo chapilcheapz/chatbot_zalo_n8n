@@ -1,0 +1,123 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": false,
+        "httpMethod": "POST",
+        "path": "zalo-webhook",
+        "authentication": "none",
+        "responseMode": "onReceived",
+        "responseCode": 200,
+        "contentTypeNotice": "",
+        "options": {}
+      },
+      "id": "3869d5d5-3eb7-4dd5-b7b4-81d9467aef13",
+      "name": "Zalo Webhook1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        3024,
+        880
+      ],
+      "disabled": false,
+      "webhookId": "26f1f4e2-a954-4456-96e3-f36dd7991b91"
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"openai/gpt-oss-120b:free\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Bạn là một trợ lý AI hữu ích. Hãy luôn trả lời bằng tiếng Việt một cách tự nhiên, ngắn gọn và thân thiện.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.body.content }}\"\n    }\n  ]\n}",
+        "options": {},
+        "infoMessage": ""
+      },
+      "id": "38e34cc7-0e1c-4eb2-9930-7fe604ff74d2",
+      "name": "OpenRouter AI1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3280,
+        880
+      ],
+      "disabled": false
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "http://localhost:3000/send-message",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"threadId\": \"{{ $node[\"Zalo Webhook1\"].json.body.threadId }}\",\n  \"threadType\": {{ $node[\"Zalo Webhook1\"].json.body.threadType }},\n  \"msg\": \"{{ $json.choices[0].message.content }}\",\n  \"quote\": {{ JSON.stringify($node[\"Zalo Webhook1\"].json.body.messageData) }}\n}",
+        "options": {},
+        "infoMessage": ""
+      },
+      "id": "8c774150-bd3c-413d-b9e4-d01d70d4d3bf",
+      "name": "Send Back to Zalo1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3536,
+        880
+      ],
+      "disabled": false
+    }
+  ],
+  "connections": {
+    "Zalo Webhook1": {
+      "main": [
+        [
+          {
+            "node": "OpenRouter AI1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter AI1": {
+      "main": [
+        [
+          {
+            "node": "Send Back to Zalo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "pinData": {}
+}
